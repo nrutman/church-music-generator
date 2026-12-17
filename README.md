@@ -147,6 +147,7 @@ Drop a file like this in `src/songs/`:
 - `verse` sections require a `number` field
 - `intro` sections have `chords` (array of strings) instead of `lines`
 - All other sections have `lines` with `chords` as `[chordName, charIndex]` pairs
+- Chord-sheet rows with empty or whitespace-only `lyrics` render chords without a blank lyric paragraph. Use `lyricHide: true` for instrumental-only sections that should not appear on lyric sheets.
 - Each chord's `charIndex` is a 0-based offset into the `lyrics` string identifying which syllable the chord sits above
 
 The generator converts these character positions into fixed-width, borderless table columns. Headers use the same table-based alignment. Lyric section starts use a fixed tab stop at the BodyText start position so the smaller section label shares the first lyric line's baseline.

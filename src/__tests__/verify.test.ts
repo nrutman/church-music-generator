@@ -79,6 +79,24 @@ describe.skipIf(!hasFonts)('verify', () => {
     expect(lyricStylesXml).toMatch(/<w:style[^>]*w:styleId="BodyText".*?<w:sz w:val="36"\/>/);
   });
 
+  it('omits blank lyric paragraphs between chord-only rows while retaining sung lyrics', () => {
+    const xml = readDocxMember('Test Song - Chord.docx', 'word/document.xml');
+    const tables = [...xml.matchAll(/<w:tbl>.*?<\/w:tbl>/g)];
+    const index = tables.findIndex((table) => table[0].includes('INSTRUMENTAL'));
+    expect(index).toBeGreaterThanOrEqual(0);
+    for (const offset of [0, 1]) {
+      const current = tables[index + offset];
+      const next = tables[index + offset + 1];
+      expect(xml.slice(current.index! + current[0].length, next.index)).not.toContain(
+        'w:pStyle w:val="BodyText"',
+      );
+    }
+    const last = tables[index + 2];
+    expect(xml.slice(last.index! + last[0].length)).toMatch(
+      /<w:p>.*?w:pStyle w:val="BodyText".*?Resume singing.*?<\/w:p>/,
+    );
+  });
+
   it('fails for non-existent file', () => {
     try {
       execSync(`node ${distDir}/verify.js /tmp/nonexistent.docx`, {

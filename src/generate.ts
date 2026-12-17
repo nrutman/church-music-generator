@@ -425,11 +425,15 @@ function buildChordSection(section: Section): ChordSheetChild[] {
     const label = sectionLabel(section);
     const size0 = fitLine(section.lines[0].lyrics, baseSizePt, section.lines[0].chords);
     paras.push(chordLine(alignLine(section.lines[0], baseSizePt), label));
-    paras.push(lyricLine(section.lines[0].lyrics, size0));
+    if (section.lines[0].lyrics.trim()) {
+      paras.push(lyricLine(section.lines[0].lyrics, size0));
+    }
     for (let i = 1; i < section.lines.length; i++) {
       const sizeI = fitLine(section.lines[i].lyrics, baseSizePt, section.lines[i].chords);
       paras.push(chordLine(alignLine(section.lines[i], baseSizePt)));
-      paras.push(lyricLine(section.lines[i].lyrics, sizeI));
+      if (section.lines[i].lyrics.trim()) {
+        paras.push(lyricLine(section.lines[i].lyrics, sizeI));
+      }
     }
   }
   return paras;

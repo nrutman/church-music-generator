@@ -213,6 +213,8 @@ Section labels (VERSE 1, CHORUS, VERSE 3, INTRO, etc.) appear in the leading cel
 
 Chord tables and lyric paragraphs alternate — each chord row sits directly above its corresponding lyric line. Chords are positioned over the syllable where the chord change occurs. The left edge of the chord name aligns with the left edge of the target syllable/word. Tables use fixed DXA widths, matching grid and cell widths, zero cell margins, and hidden borders for cross-viewer compatibility.
 
+Chord-only rows with empty or whitespace-only `lyrics` omit the lyric paragraph and its estimated height. Mark instrumental-only sections `lyricHide: true` to exclude them from lyric sheets. Normal section gaps apply above and below these sections.
+
 ### Chord Alignment
 
 The generator uses `src/chord-align.ts` to calculate physical text widths and position chords correctly, compensating for the font size difference between 10pt italic chords and 18pt bold lyrics. `src/chord-table.ts` converts those absolute positions into fixed table-column widths. The `BOLD_FACTOR` constant calibrates this — if chords drift left, increase it; if they drift right, decrease it.

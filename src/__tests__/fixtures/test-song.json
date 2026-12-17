@@ -63,6 +63,15 @@
           "lyrics": "Where all the chords ring true"
         }
       ]
+    },
+    {
+      "type": "instrumental",
+      "lyricHide": true,
+      "lines": [
+        { "chords": [["G", 0]], "lyrics": "" },
+        { "chords": [["D", 6]], "lyrics": "      " },
+        { "chords": [["C", 0]], "lyrics": "Resume singing" }
+      ]
     }
   ]
 }
