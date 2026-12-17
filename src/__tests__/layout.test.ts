@@ -3,6 +3,20 @@ import { estimateSectionHeight, planPages, filterForLyricSheet, LINE_HEIGHTS } f
 import { Section } from '../types';
 
 describe('estimateSectionHeight', () => {
+  it.each(['', '      '])('omits blank lyric height for chord-only rows (%j)', (lyrics) => {
+    const section: Section = {
+      type: 'instrumental',
+      lines: [
+        { chords: [['G', 0]], lyrics },
+        { chords: [['D', 0]], lyrics },
+        { chords: [['C', 0]], lyrics: 'Resume singing' },
+      ],
+    };
+    expect(estimateSectionHeight(section, 'chord')).toBe(
+      LINE_HEIGHTS.chords1st + 2 * LINE_HEIGHTS.chord + LINE_HEIGHTS.lyric,
+    );
+  });
+
   it('calculates intro height for chord mode', () => {
     expect(estimateSectionHeight({ type: 'intro', chords: ['G  D  G'] }, 'chord')).toBe(
       LINE_HEIGHTS.chords1st,
