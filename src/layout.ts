@@ -41,9 +41,9 @@ export function estimateSectionHeight(
       h += (section.lines.length - 1) * lh;
     } else {
       h += LINE_HEIGHTS.chords1st;
-      h += section.lines[0] ? lh : 0;
+      h += section.lines[0]?.lyrics.trim() ? lh : 0;
       for (let i = 1; i < section.lines.length; i++) {
-        h += LINE_HEIGHTS.chord + lh;
+        h += LINE_HEIGHTS.chord + (section.lines[i].lyrics.trim() ? lh : 0);
       }
     }
   } else {
