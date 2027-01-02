@@ -17,6 +17,12 @@ That's it. Check the `generated/` folder for your shiny new `.docx` files.
 
 ## Building Binders
 
+For Sunday/service binders, prefer chord charts downloaded from the Planning Center plan.
+Use Google Drive only when a matching chart is missing or cannot be downloaded, searching
+seasonal folders such as `Music/Christmas/Chords` when relevant. Ambiguous attachments,
+including standard versus Capo charts, require a user selection rather than a Drive fallback.
+Report any fallback sources and reasons. Explicit requests for local files take precedence.
+
 Configure `CHORD_SHEETS_DIR` and `BINDER_OUTPUT_DIR` in `.env.local`, then resolve before building:
 
 ```bash
@@ -34,6 +40,11 @@ pnpm binder pco-build --date 2026-05-24 --name "Sunday May 24"
 ```
 
 Ambiguous charts are never selected automatically. Rerun with the printed item-specific `--pick ITEM_ID=ATTACHMENT_ID`; this also distinguishes repeated uses of the same Song with different Keys. `pnpm binder doctor` performs a read-only Planning Center connectivity check.
+
+`pco-build` uses Planning Center attachments only. For mixed-source fallback, download the
+available Planning Center charts into gitignored staging, resolve missing charts from Drive,
+then use `binder build` with explicit paths in Plan Item order. If Planning Center is
+unavailable, report the failure and confirm the setlist before building entirely from Drive.
 
 Binder layout guarantees:
 
@@ -136,6 +147,7 @@ Drop a file like this in `src/songs/`:
 - `verse` sections require a `number` field
 - `intro` sections have `chords` (array of strings) instead of `lines`
 - All other sections have `lines` with `chords` as `[chordName, charIndex]` pairs
+- Chord-sheet rows with empty or whitespace-only `lyrics` render chords without a blank lyric paragraph. Use `lyricHide: true` for instrumental-only sections that should not appear on lyric sheets.
 - Each chord's `charIndex` is a 0-based offset into the `lyrics` string identifying which syllable the chord sits above
 
 The generator converts these character positions into fixed-width, borderless table columns. Headers use the same table-based alignment. Lyric section starts use a fixed tab stop at the BodyText start position so the smaller section label shares the first lyric line's baseline.
